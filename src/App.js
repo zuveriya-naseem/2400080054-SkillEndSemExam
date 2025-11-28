@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+export default function Form() {
+  const [step, setStep] = useState(1);
+  const [f, setF] = useState({ name: "", email: "" });
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {step === 1 && (
+        <>
+          <input
+            placeholder="Name"
+            value={f.name}
+            onChange={(e) => setF({ ...f, name: e.target.value })}
+          /><br />
+          <input
+            placeholder="Email"
+            value={f.email}
+            onChange={(e) => setF({ ...f, email: e.target.value })}
+          /><br />
+          <button onClick={() => setStep(2)}>Next</button>
+        </>
+      )}
+
+      {step === 2 && (
+        <>
+          <p>Name: {f.name}</p>
+          <p>Email: {f.email}</p>
+          <button onClick={() => setStep(1)}>Back</button>
+          <button>Submit</button>
+        </>
+      )}
     </div>
   );
 }
-
-export default App;
